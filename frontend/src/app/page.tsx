@@ -100,7 +100,6 @@ export default function Home() {
           setOpenQuestionId(restoredQuestions[0].id);
         }
         if (typeof draft.title === "string") setBuilderTitle(draft.title);
-        if (typeof draft.source === "string") setSource(draft.source);
         if (draft.mode === "json" || draft.mode === "builder") setCreatorMode(draft.mode);
       }
     } catch { /* Ignore malformed local drafts. */ }
@@ -286,7 +285,7 @@ export default function Home() {
       <AnimatePresence mode="wait" initial={false}>
         {screen === "landing" && (
           <motion.section className="landing-panel" key="landing" {...motionVariants} transition={{ duration: reducedMotion ? 0 : .3 }}>
-            <div className="landing-mark"><Image src="/interactiveqwizer-logo.png" alt="InteractiveQwizer logo" width={1254} height={1254} priority /></div>
+            <div className="landing-mark"><Image src="/icon.png" alt="InteractiveQwizer logo" width={1254} height={1254} priority unoptimized /></div>
             <span className="landing-overline">INTERACTIVE QUIZ STUDIO</span>
             <h1>Interactive<span>Qwizer</span></h1>
             <p>Start qwizing yourself now.</p>
@@ -299,7 +298,7 @@ export default function Home() {
         {screen === "edit" && (
           <motion.section className="editor-panel" key="edit" {...motionVariants} transition={{ duration: reducedMotion ? 0 : .25 }}>
             <div className="panel-heading">
-              <span className="panel-kicker"><Image className="brand-image" src="/interactiveqwizer-logo.png" alt="" width={28} height={28} /> InteractiveQwizer</span>
+              <span className="panel-kicker"><Image className="brand-image" src="/icon.png" alt="" width={28} height={28} unoptimized /> InteractiveQwizer</span>
               <h1>CREATE A QUIZ</h1>
               <p>Write your questions or import a quiz you already have.</p>
             </div>
@@ -380,7 +379,7 @@ export default function Home() {
 
         {screen === "preview" && quiz && (
           <motion.section className="subscreen" key="preview" {...motionVariants} transition={{ duration: reducedMotion ? 0 : .24 }}>
-            <div className="screen-top"><button className="text-button" onClick={() => setScreen("edit")}><ArrowLeft size={15} /> {creatorMode === "builder" ? "Edit quiz" : "Edit JSON"}</button><span className="screen-brand"><Image className="brand-image" src="/interactiveqwizer-logo.png" alt="" width={20} height={20} /> InteractiveQwizer</span></div>
+            <div className="screen-top"><button className="text-button" onClick={() => setScreen("edit")}><ArrowLeft size={15} /> {creatorMode === "builder" ? "Edit quiz" : "Edit JSON"}</button><span className="screen-brand"><Image className="brand-image" src="/icon.png" alt="" width={20} height={20} unoptimized /> InteractiveQwizer</span></div>
             <div className="preview-head"><div><div className="eyebrow">ONE LAST LOOK</div><h1>Ready when you are.</h1><p className="intro">Here’s how your quiz will look before you begin.</p></div></div>
             <div className="preview-card">
               <div className="preview-title-row"><div><div className="eyebrow" style={{ fontSize: 9 }}>QUIZ PREVIEW</div><h2>{quiz.title}</h2></div><span className="count-label">{quiz.data.length} {quiz.data.length === 1 ? "question" : "questions"}</span></div>
@@ -392,7 +391,7 @@ export default function Home() {
 
         {screen === "play" && quiz && question && (
           <motion.section className="subscreen quiz-shell" key="play" {...motionVariants} transition={{ duration: reducedMotion ? 0 : .24 }}>
-            <div className="screen-top"><button className="text-button" onClick={() => setScreen("preview")}><ArrowLeft size={15} /> Leave quiz</button><span className="screen-brand"><Image className="brand-image" src="/interactiveqwizer-logo.png" alt="" width={20} height={20} /> InteractiveQwizer</span></div>
+            <div className="screen-top"><button className="text-button" onClick={() => setScreen("preview")}><ArrowLeft size={15} /> Leave quiz</button><span className="screen-brand"><Image className="brand-image" src="/icon.png" alt="" width={20} height={20} unoptimized /> InteractiveQwizer</span></div>
             <div className="quiz-topline"><span className="eyebrow">{quiz.title}</span><span>{questionIndex + 1} of {quiz.data.length}</span></div>
             <div className="progress-track" role="progressbar" aria-valuenow={questionIndex + 1} aria-valuemin={0} aria-valuemax={quiz.data.length}><div className="progress-fill" style={{ width: `${((questionIndex + 1) / quiz.data.length) * 100}%` }} /></div>
             <AnimatePresence mode="wait" initial={false}><motion.div key={questionIndex} initial={reducedMotion ? false : { opacity: 0, x: 12 }} animate={{ opacity: 1, x: 0 }} exit={reducedMotion ? undefined : { opacity: 0, x: -8 }} transition={{ duration: reducedMotion ? 0 : .2 }}>
@@ -414,7 +413,7 @@ export default function Home() {
 
         {screen === "results" && quiz && (
           <motion.section className="subscreen results-wrap" key="results" {...motionVariants} transition={{ duration: reducedMotion ? 0 : .3 }}>
-            <div className="screen-top"><button className="text-button" onClick={() => setScreen("edit")}><ArrowLeft size={15} /> New quiz</button><span className="screen-brand"><Image className="brand-image" src="/interactiveqwizer-logo.png" alt="" width={20} height={20} /> InteractiveQwizer</span></div>
+            <div className="screen-top"><button className="text-button" onClick={() => setScreen("edit")}><ArrowLeft size={15} /> New quiz</button><span className="screen-brand"><Image className="brand-image" src="/icon.png" alt="" width={20} height={20} unoptimized /> InteractiveQwizer</span></div>
             <div className="eyebrow">QUIZ COMPLETE</div><h1>Look how far you got.</h1><p className="intro">Here’s how this round went.</p>
             <div className="result-card"><div className="result-hero"><div><h2>{correctCount === quiz.data.length ? "A perfect round." : correctCount >= quiz.data.length / 2 ? "Nicely done." : "Keep that curiosity."}</h2><p>You finished “{quiz.title}”</p></div><div className="score-ring" style={{ "--score-angle": `${(correctCount / quiz.data.length) * 360}deg` } as React.CSSProperties}><div className="score-inner"><strong>{Math.round((correctCount / quiz.data.length) * 100)}%</strong><span>ACCURACY</span></div></div></div>
               <div className="result-stats"><div className="stat"><strong>{correctCount}<span> / {quiz.data.length}</span></strong><span>Correct answers</span></div><div className="stat"><strong>{quiz.data.length - correctCount}</strong><span>To revisit</span></div><div className="stat"><strong>{quiz.data.length}</strong><span>Questions explored</span></div></div>
