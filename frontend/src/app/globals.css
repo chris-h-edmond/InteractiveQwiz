@@ -403,7 +403,7 @@ textarea:focus-visible {
 .add-question-button { width: 100%; min-height: 42px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; margin-top: 11px; border: 1px dashed #555563; border-radius: 9px; background: transparent; color: var(--foreground); }
 .add-question-button:hover { border-color: var(--primary); background: #9b87f50c; }
 .json-import { margin-top: 20px; }
-.json-import .quiz-input { height: 230px; resize: vertical; }
+.json-import .quiz-input { width: calc(100% - 34px); height: 230px; margin-right: 34px; resize: vertical; }
 .api-note { display: inline-flex; margin-top: 10px; }
 .editor-panel > .create-button { margin-top: 15px; }
 
