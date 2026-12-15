@@ -1,0 +1,35 @@
+:root {
+  color-scheme: dark;
+
+  /* App surfaces */
+  --background: #151619;
+  --surface: #1b1d21;
+  --card: #222429;
+  --elevated: #292c32;
+  --hover: #30303d;
+
+  /* Accent */
+  --primary: #9b87f5;
+  --primary-hover: #b4a4ff;
+  --primary-muted: #302b42;
+
+  /* Text and borders */
+  --foreground: #f0f0f2;
+  --muted: #a1a1aa;
+  --border: #34363d;
+
+  /* Feedback */
+  --success: #36b37e;
+  --success-bg: #1c3028;
+  --danger: #e56b75;
+  --danger-bg: #352326;
+  --warning: #e5b65c;
+
+  /* Preferred local fonts with system fallbacks; no build-time font download. */
+  --font-geist-sans: Geist, Inter, "Segoe UI Variable", "Segoe UI", Arial, sans-serif;
+  --font-geist-mono: "Geist Mono", "Cascadia Code", Consolas, ui-monospace, monospace;
+  --font-score-value-size: 18px;
+  --font-score-label-size: 9px;
+
+  --radius: 14px;
+}
