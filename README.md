@@ -26,7 +26,13 @@ Copy-Item .env.example .env.local
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). Set `NEXT_PUBLIC_API_URL` in `frontend/.env.local` to the API origin if it is hosted elsewhere. The API must be available to validate and generate a quiz.
+Open [http://localhost:3000](http://localhost:3000). Quiz validation and generation in the current frontend are handled locally; it does not call the API service.
+
+## Deploy on Vercel
+
+The root `vercel.json` configures `frontend/` and `backend/` as services in one Vercel project. The frontend receives all paths except `/api/*`; those paths are routed to FastAPI, whose endpoints already use the `/api` prefix. The API is public at `/api/health`, `/api/quizzes/validate`, and `/api/quizzes/generate`.
+
+The services do not currently call each other, so no internal service binding is configured. When deploying, set the Vercel project root to the repository root so it can read `vercel.json`.
 
 ## Quiz JSON contract
 
