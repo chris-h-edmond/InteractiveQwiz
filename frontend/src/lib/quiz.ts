@@ -107,5 +107,3 @@ export function exportQuiz(quiz: Quiz) {
     correct_answer: item.options.find((option) => option.id === item.correctOptionId)?.text ?? "",
   })) };
 }
-
-export function validateQuizLocally(value: unknown): string[] { return parseAndValidateQuiz(value).errors; }

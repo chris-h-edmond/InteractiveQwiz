@@ -3,7 +3,6 @@ from json import JSONDecodeError
 from pydantic import ValidationError
 
 from app.schemas.quiz import QuizPayload
-from app.services.quiz_service import generate_quiz
 
 router = APIRouter()
 
@@ -39,4 +38,4 @@ async def create_quiz(request: Request) -> dict:
         quiz = QuizPayload.model_validate(payload)
     except ValidationError as error:
         raise HTTPException(status_code=422, detail={"message": "Quiz validation failed", "errors": validation_errors(error)}) from None
-    return {"quiz": generate_quiz(quiz)}
+    return {"quiz": quiz.model_dump()}
