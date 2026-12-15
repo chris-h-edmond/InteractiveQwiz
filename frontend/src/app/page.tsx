@@ -163,6 +163,11 @@ export default function Home() {
               <p>Write your questions or import a quiz you already have.</p>
             </div>
 
+            <div className="template-prompt">
+              <p><strong>Need questions?</strong> Copy this template, paste it into GPT, and ask it to create a quiz on your topic.</p>
+              <button type="button" className={`template-button ${copied ? "copied" : ""}`} onClick={copyTemplate}>{copied ? <CheckCircle2 size={15} /> : <Clipboard size={15} />}{copied ? "Template copied" : "Copy template"}</button>
+            </div>
+
             <div className="creator-tabs" role="tablist" aria-label="Quiz creation method">
               <button type="button" role="tab" aria-selected={creatorMode === "json"} className={creatorMode === "json" ? "active" : ""} onClick={() => { setCreatorMode("json"); setIssues([]); }}><Braces size={14} /> Import JSON</button>
               <button type="button" role="tab" aria-selected={creatorMode === "builder"} className={creatorMode === "builder" ? "active" : ""} onClick={() => { setCreatorMode("builder"); setIssues([]); }}>Build a quiz</button>
@@ -198,7 +203,6 @@ export default function Home() {
               }} />
               <div className="input-status" aria-live="polite">
                 {source.trim() && <span className={`validation-inline ${localIssues.length ? "invalid" : "valid"}`}>{localIssues.length ? <XCircle size={13} /> : <CheckCircle2 size={13} />}{localIssues.length ? "Check your JSON" : "Looks good"}</span>}
-                <button className="template-button" onClick={copyTemplate}><Clipboard size={15} />{copied ? "Template copied" : "Copy template"}</button>
               </div>
             </div>}
 

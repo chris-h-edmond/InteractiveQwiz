@@ -197,7 +197,9 @@ textarea:focus-visible {
 .editor-panel {
   position: relative;
   z-index: 1;
-  width: min(416px, 100%);
+  box-sizing: border-box;
+  width: min(486px, 100%);
+  margin-inline: auto;
   padding: 34px;
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -213,7 +215,7 @@ textarea:focus-visible {
 .template-button svg:first-child { color: var(--primary-hover); }
 .template-button svg:last-child { margin-left: 2px; color: var(--muted); opacity: .65; transition: transform .18s, opacity .18s; }
 .template-button:hover { color: var(--primary-hover); }
-.template-button:hover svg:last-child { transform: translateX(3px); opacity: 1; }
+.template-button:hover svg:last-child { opacity: 1; }
 .textarea-label { display: block; margin: 27px 0 11px; color: var(--foreground); font-weight: 550; text-align: center; }
 .quiz-input { display: block; width: 100%; height: 172px; resize: none; overflow: auto; border: 1px solid var(--border); border-radius: 12px; padding: 16px; outline: none; background: var(--surface); color: var(--foreground); caret-color: var(--primary); line-height: 1.7; tab-size: 2; scrollbar-width: thin; scrollbar-color: var(--muted) transparent; transition: border-color .18s, box-shadow .18s, background .18s; }
 .quiz-input::-webkit-scrollbar { width: 6px; height: 6px; }
@@ -361,8 +363,18 @@ textarea:focus-visible {
 }
 
 /* Visual quiz builder */
-.editor-panel:has(.quiz-builder) { width: min(650px, 100%); }
-.creator-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin: 20px 0 18px; padding: 4px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
+.editor-panel:has(.quiz-builder) { width: min(720px, 100%); }
+.template-prompt { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 20px; padding: 12px 13px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
+.template-prompt p { flex: 1; margin: 0; color: var(--muted); font-size: var(--font-label-size); line-height: 1.5; }
+.template-prompt p strong { color: var(--foreground); font-weight: 600; }
+.template-prompt .template-button { box-sizing: border-box; flex: 0 0 140px; justify-content: center; margin: 0; padding: 8px 7px; border: 1px solid var(--border); border-radius: 7px; background: var(--elevated); font-size: var(--font-label-size); white-space: nowrap; }
+.template-prompt .template-button.copied { border-color: var(--primary); background: var(--primary-muted); color: var(--primary-hover); animation: template-copied-glow .65s ease-out; }
+@keyframes template-copied-glow {
+  0% { box-shadow: 0 0 0 0 #9b87f500; }
+  45% { box-shadow: 0 0 0 5px #9b87f533, 0 0 18px #9b87f544; }
+  100% { box-shadow: 0 0 0 0 #9b87f500; }
+}
+.creator-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin: 14px 0 18px; padding: 4px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
 .creator-tabs button { min-height: 38px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; border: 0; border-radius: 7px; background: transparent; color: var(--muted); }
 .creator-tabs button.active { background: var(--elevated); color: var(--foreground); box-shadow: 0 1px 4px #0003; }
 .field-label { display: block; margin: 0 0 7px; color: var(--muted); font-size: var(--font-label-size); font-weight: 500; }
@@ -392,12 +404,12 @@ textarea:focus-visible {
 .add-question-button:hover { border-color: var(--primary); background: #9b87f50c; }
 .json-import { margin-top: 20px; }
 .json-import .quiz-input { height: 230px; resize: vertical; }
-.json-import .template-button { margin: 0; padding: 2px 0; font-size: var(--font-label-size); }
 .api-note { display: inline-flex; margin-top: 10px; }
 .editor-panel > .create-button { margin-top: 15px; }
 
 @media (max-width: 600px) {
   .editor-panel:has(.quiz-builder) { padding: 24px 17px; }
+  .template-prompt { align-items: flex-start; flex-direction: column; }
   .creator-tabs { margin-top: 19px; }
   .builder-question { padding: 12px; }
   .options-heading span:last-child { max-width: 46%; text-align: right; }
