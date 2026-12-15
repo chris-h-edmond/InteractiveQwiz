@@ -111,10 +111,6 @@ export default function Home() {
     return () => window.clearTimeout(timer);
   }, [builderTitle, builderQuestions, creatorMode, source, restored]);
   useEffect(() => {
-    if (creatorMode !== "builder") return;
-    setSource(pretty({ title: builderTitle, set_type: "quiz", data: builderQuestions.map(({ id, question, options, correctOptionId }) => ({ id, question, options, correctOptionId })) }));
-  }, [builderTitle, builderQuestions, creatorMode]);
-  useEffect(() => {
     if (!toast) return;
     const timer = window.setTimeout(() => setToast(""), 5000);
     return () => window.clearTimeout(timer);
